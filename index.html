@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الجامعة ا الذكية | أرقى منصات التعليم الأكاديمي</title>
+    <!-- Google Fonts for Premium Arabic & Tech Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- ==========================================
+         Quantum Loader & System Initialization
+         ========================================== -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-content">
+            <div class="quantum-ring">
+                <div class="ring-core"></div>
+                <div class="scanning-beam"></div>
+            </div>
+            <h1 class="loader-title">بوابة جامعة برج العرب التكنلوجية</h1>
+            <p class="loader-subtitle">جاري تشغيل النظام التعليمي ...</p>
+            <div class="system-logs">
+                <div class="log-line">فحص بروتوكولات الأمان البيومترية... [مكتمل]</div>
+                <div class="log-line">محاذاة الخوادم السحابية الفائقة... [مكتمل]</div>
+                <div class="log-line">تحميل مصفوفة الذكاء الاصطناعي الأكاديمي... [مكتمل]</div>
+                <div class="log-line">مزامنة سجلات الطلاب... [مكتمل]</div>
+            </div>
+            <div class="loader-progress-bar">
+                <div class="loader-progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Cinematic Effects -->
+    <div class="grid-background"></div>
+    <div class="neon-glow-orbs">
+        <div class="orb orb-primary"></div>
+        <div class="orb orb-secondary"></div>
+    </div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Sound Effects Placeholder (Web Audio API driven) -->
+    <button id="sound-toggle" class="sound-control-btn" title="كتم/تفعيل المؤثرات الصوتية">
+        <svg viewBox="0 0 24 24" class="icon-svg">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+    </button>
+
+    <!-- Main Shell Layout -->
+    <div class="app-container">
+
+        <!-- ==========================================
+             Futuristic Sidebar Navigation
+             ========================================== -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-container">
+                    <div class="brand-logo-core"></div>
+                </div>
+                <div class="brand-text">
+                    <h2>جامعة  برج العرب التكنلوجية</h2>
+                    <span>نظام الذكاء الأكاديمي</span>
+                </div>
+            </div>
+
+            <!-- Student Profile Badge -->
+            <div class="student-profile-summary">
+                <div class="avatar-container">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='35' r='20' fill='%2300f3ff'/><path d='M20 80c0-15 15-20 30-20s30 5 30 20z' fill='%23bd00ff'/></svg>" alt="رمز الطالب" class="avatar-img">
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="profile-info">
+                    <h3 class="profile-name">محمد كرم</h3>
+                    <p class="profile-major">بكالوريوس هندسة الذكاء الاصطناعي</p>
+                    <span class="badge badge-premium">المستوى الرابع (متميز)</span>
+                </div>
+            </div>
+
+            <!-- Navigation Menu Items -->
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="menu-item active" data-target="section-dashboard" id="nav-dashboard">
+                        <svg viewBox="0 0 24 24" class="menu-icon">
+                            <rect x="3" y="3" width="7" height="9" rx="1"/>
+                            <rect x="14" y="3" width="7" height="5" rx="1"/>
+                            <rect x="14" y="12" width="7" height="9" rx="1"/>
+                            <rect x="3" y="16" width="7" height="5" rx="1"/>
+                        </svg>
+                        <span>لوحة التحكم الرئيسية</span>
+                    </li>
+                    <li class="menu-item" data-target="section-courses" id="nav-courses">
+                        <svg viewBox="0 0 24 24" class="menu-icon">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                            <path d="M4 12.18v4.66L12 21l8-4.16v-4.66l-8 4.36-8-4.36z"/>
+                        </svg>
+                        <span>المسارات والمواد الأكاديمية</span>
+                    </li>
+                    <li class="menu-item" data-target="section-analytics" id="nav-analytics">
+                        <svg viewBox="0 0 24 24" class="menu-icon">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        <span>التحليلات والمعدل الأكاديمي</span>
+                    </li>
+                    <li class="menu-item" data-target="section-ai-assistant" id="nav-ai-assistant">
+                        <svg viewBox="0 0 24 24" class="menu-icon">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        <span>مساعد الدراسة الذكي AI</span>
+                    </li>
+                    <li class="menu-item" data-target="section-schedule" id="nav-schedule">
+                        <svg viewBox="0 0 24 24" class="menu-icon">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span>الجدول الدراسي والمهام</span>
+                    </li>
+                    <li class="menu-item" data-target="section-campus" id="nav-campus">
+                        <svg viewBox="0 0 24 24" class="menu-icon">
+                            <path d="M12 2L2 22h20L12 2zM12 6.83L18.79 19H5.21L12 6.83z"/>
+                            <circle cx="12" cy="14" r="2"/>
+                        </svg>
+                        <span>الحرم الجامعي والخدمات</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status-indicator">
+                    <span class="status-dot-blink"></span>
+                    <span class="status-text">نواة الذكاء نشطة v4.2</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==========================================
+             Main Content Shell
+             ========================================== -->
+        <main class="main-content">
+            
+            <!-- Top Bar Navigation Headers -->
+            <header class="top-bar">
+                <div class="top-bar-right">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" class="search-icon">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" placeholder="البحث في الأنظمة الأكاديمية والمكتبة...">
+                    </div>
+                </div>
+
+                <div class="top-bar-left">
+                    <!-- AI Connection Status Badge -->
+                    <div class="ai-status-badge">
+                        <div class="scanner-line"></div>
+                        <span class="ai-text">المعالج الذكي: متصل</span>
+                    </div>
+
+                    <!-- Theme Toggle Switch -->
+                    <button id="theme-toggle" class="theme-toggle-btn" title="تبديل وضع الإضاءة">
+                        <svg viewBox="0 0 24 24" class="theme-icon sun-icon">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" class="theme-icon moon-icon">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Notifications Bell Center -->
+                    <div class="notifications-center">
+                        <button id="notifications-toggle" class="notifications-btn">
+                            <svg viewBox="0 0 24 24" class="bell-icon">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9zm-10 13a4 4 0 0 0 8 0"/>
+                            </svg>
+                            <span class="notification-badge-count">3</span>
+                        </button>
+                        
+                        <!-- Notifications Panel Dropdown -->
+                        <div class="notifications-dropdown" id="notifications-dropdown">
+                            <div class="dropdown-header">
+                                <h3>الإشعارات الأكاديمية الذكية</h3>
+                                <button id="mark-all-read" class="text-btn">قراءة الكل</button>
+                            </div>
+                            <div class="dropdown-list" id="notifications-list">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Mini Profile Info -->
+                    <div class="user-action-profile">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='35' r='20' fill='%2300f3ff'/><path d='M20 80c0-15 15-20 30-20s30 5 30 20z' fill='%23bd00ff'/></svg>" alt="ريان الحربي" class="user-avatar-mini">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Viewport Area -->
+            <div class="viewport-sections-wrapper">
+
+                <!-- ==========================================
+                     SECTION 1: DASHBOARD
+                     ========================================== -->
+                <section id="section-dashboard" class="viewport-section active">
+                    <!-- Futuristic Cinematic Welcome Banner -->
+                    <div class="welcome-hero-card">
+                        <div class="hero-glow-effect"></div>
+                        <div class="hero-content">
+                            <h2 class="typing-text-title" id="welcome-heading">مرحباً بك مجدداً، ريان الحربي</h2>
+                            <p class="hero-desc">يقوم الذكاء الاصطناعي الأكاديمي بمراقبة مسارك التعليمي. لديك اختبار ذكاء اصطناعي بعد 18 ساعة، ومعدل أداء دراستك مرتفع بمقدار 4% عن الأسبوع الماضي.</p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary btn-glow" onclick="navigateToSection('section-ai-assistant')">استشارة المساعد الذكي</button>
+                                <button class="btn btn-secondary" onclick="navigateToSection('section-schedule')">عرض جدول الامتحانات</button>
+                            </div>
+                        </div>
+                        <div class="hero-decorations">
+                            <div class="hologram-cube">
+                                <div class="face front"></div>
+                                <div class="face back"></div>
+                                <div class="face left"></div>
+                                <div class="face right"></div>
+                                <div class="face top"></div>
+                                <div class="face bottom"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Academic KPI Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon-wrapper cyan-glow">
+                                <svg viewBox="0 0 24 24" class="stat-icon">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                                    <path d="M6 12.5V16a6 6 0 0 0 12 0v-3.5"/>
+                                </svg>
+                            </div>
+                            <div class="stat-data">
+                                <span class="stat-title">المعدل التراكمي (GPA)</span>
+                                <div class="stat-val-wrapper">
+                                    <h3 class="stat-value font-tech">3.89</h3>
+                                    <span class="stat-change positive">+0.05</span>
+                                </div>
+                                <div class="stat-progress-container">
+                                    <div class="stat-progress-bar bg-cyan" style="width: 97.2%"></div>
+                                </div>
+                            </div>
+                            <div class="card-glow-overlay"></div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-wrapper purple-glow">
+                                <svg viewBox="0 0 24 24" class="stat-icon">
+                                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-data">
+                                <span class="stat-title">نسبة الحضور الإجمالية</span>
+                                <div class="stat-val-wrapper">
+                                    <h3 class="stat-value font-tech">94%</h3>
+                                    <span class="stat-change positive">مثالي</span>
+                                </div>
+                                <div class="stat-progress-container">
+                                    <div class="stat-progress-bar bg-purple" style="width: 94%"></div>
+                                </div>
+                            </div>
+                            <div class="card-glow-overlay"></div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-wrapper amber-glow">
+                                <svg viewBox="0 0 24 24" class="stat-icon">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                </svg>
+                            </div>
+                            <div class="stat-data">
+                                <span class="stat-title">الساعات المنجزة</span>
+                                <div class="stat-val-wrapper">
+                                    <h3 class="stat-value font-tech">72 / 130</h3>
+                                    <span class="stat-change">48 ساعة متبقية</span>
+                                </div>
+                                <div class="stat-progress-container">
+                                    <div class="stat-progress-bar bg-amber" style="width: 55.3%"></div>
+                                </div>
+                            </div>
+                            <div class="card-glow-overlay"></div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-wrapper green-glow">
+                                <svg viewBox="0 0 24 24" class="stat-icon">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div class="stat-data">
+                                <span class="stat-title">المهام والواجبات النشطة</span>
+                                <div class="stat-val-wrapper">
+                                    <h3 class="stat-value font-tech">3 مهام</h3>
+                                    <span class="stat-change urgent">2 اقتربت نهايتها</span>
+                                </div>
+                                <div class="stat-progress-container">
+                                    <div class="stat-progress-bar bg-green" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div class="card-glow-overlay"></div>
+                        </div>
+                    </div>
+
+                    <!-- Split Grid: Graphical Performance Trackers & AI Logs -->
+                    <div class="dashboard-split-grid">
+                        
+                        <!-- Mini Chart Card -->
+                        <div class="interactive-glass-card performance-summary-card">
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <h3 class="card-title">تطور المعدل الأكاديمي الفصلي</h3>
+                                    <p class="card-subtitle">الرصد التاريخي للمعدلات مقارنة بالمتوسط العام للقسم</p>
+                                </div>
+                                <span class="badge badge-accent">مستمر</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container" id="dashboard-gpa-chart-container">
+                                    <!-- Dynamic SVG chart will be rendered by script.js -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Side panel: Quick Tasks & Deadlines -->
+                        <div class="interactive-glass-card academic-feed-card">
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <h3 class="card-title">أبرز الأحداث والامتحانات القادمة</h3>
+                                    <p class="card-subtitle">الاستعداد والعد التنازلي التلقائي للمواعيد الهامة</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="countdown-events-list">
+                                    <!-- Event 1 -->
+                                    <div class="event-item danger-border">
+                                        <div class="event-details">
+                                            <h4>اختبار معالجة اللغات الطبيعية (NLP)</h4>
+                                            <p>المبنى ج - قاعة الاختبارات الذكية 4</p>
+                                        </div>
+                                        <div class="event-countdown font-tech text-cyan" id="nlp-exam-countdown">
+                                            --:--:--
+                                        </div>
+                                    </div>
+                                    <!-- Event 2 -->
+                                    <div class="event-item warning-border">
+                                        <div class="event-details">
+                                            <h4>تسليم مشروع مادة التعلم العميق</h4>
+                                            <p>رفع كود التدريب ومصفوفة التقييم عبر البوابة</p>
+                                        </div>
+                                        <div class="event-countdown font-tech text-amber" id="deep-project-countdown">
+                                            --:--:--
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="announcements-mini-scroller">
+                                    <h4 class="mini-title">إعلانات الكلية العاجلة:</h4>
+                                    <div class="announcement-ticker-wrapper">
+                                        <div class="announcement-ticker" id="announcements-ticker-text">
+                                            📢 تم فتح التسجيل في هاكاثون الذكاء الاصطناعي السنوي بمجموع جوائز تفوق 100,000 ريال. سارع بالتسجيل قبل نهاية الأسبوع!
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     SECTION 2: COURSES SYSTEM
+                     ========================================== -->
+                <section id="section-courses" class="viewport-section">
+                    <div class="section-header-info">
+                        <h2>إدارة المساقات الأكاديمية الأربعة</h2>
+                        <p>تصفح مقرراتك المسجلة، مستويات الحضور، التقييمات التراكمية، ومواعيد المحاضرات.</p>
+                        
+                        <div class="courses-filter-tabs">
+                            <button class="filter-tab active" data-filter="all">جميع المقررات</button>
+                            <button class="filter-tab" data-filter="core">مقررات تخصصية</button>
+                            <button class="filter-tab" data-filter="elective">مقررات عامة</button>
+                            <button class="filter-tab" data-filter="lab">عملي ومختبرات</button>
+                        </div>
+                    </div>
+
+                    <!-- Courses Grid Container -->
+                    <div class="courses-grid" id="academic-courses-grid">
+                        <!-- Simulated Course cards will be generated in Script.js to support filters & animations -->
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     SECTION 3: DETAILED ANALYTICS
+                     ========================================== -->
+                <section id="section-analytics" class="viewport-section">
+                    <div class="section-header-info">
+                        <h2>تحليلات الأداء الأكاديمي المتقدمة</h2>
+                        <p>رصد بيومتري ورسومات بيانية تفاعلية لقياس مستوى الإنتاجية وتطور المعدل والتنبؤ بالدرجات النهائية.</p>
+                    </div>
+
+                    <div class="analytics-layout-grid">
+                        
+                        <!-- Main GPA Analytics Card -->
+                        <div class="interactive-glass-card large-analytics-card">
+                            <div class="card-header">
+                                <h3>مسار النمو الأكاديمي والمعدل التراكمي (GPA)</h3>
+                                <div class="actions-group">
+                                    <button class="btn btn-sm btn-secondary active">كل الفصول</button>
+                                    <button class="btn btn-sm btn-secondary">هذا الفصل</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="analytics-big-chart-container" id="analytics-gpa-growth-container">
+                                    <!-- Rendered dynamically by JS -->
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item"><span class="legend-dot bg-cyan"></span>معدلك الفصلي</div>
+                                    <div class="legend-item"><span class="legend-dot bg-purple"></span>متوسط الدفعة</div>
+                                    <div class="legend-item"><span class="legend-dot bg-accent"></span>الحد الأدنى لدرجة التميز الأكاديمي</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bar chart - Course Grades Comparison -->
+                        <div class="interactive-glass-card medium-analytics-card">
+                            <div class="card-header">
+                                <h3>توزيع الدرجات والمعدل الفردي للمقررات الحالي</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="bar-chart-responsive-container" id="courses-grades-bars-container">
+                                    <!-- Rendered dynamically by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weekly Productivity & Study Hours -->
+                        <div class="interactive-glass-card medium-analytics-card">
+                            <div class="card-header">
+                                <h3>الإنتاجية الأسبوعية وساعات التعلم الذاتي</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="radar-chart-responsive-container" id="weekly-productivity-chart">
+                                    <!-- Custom Holographic Radar/Polygon Chart built dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Forecast & AI Diagnostics -->
+                        <div class="interactive-glass-card full-width-card">
+                            <div class="card-header">
+                                <h3 class="card-title text-glowing">التنبؤ التلقائي وتشخيص الأداء بالذكاء الاصطناعي</h3>
+                            </div>
+                            <div class="card-body ai-diagnostics-report">
+                                <div class="diagnostic-grid">
+                                    <div class="diag-score-box">
+                                        <span class="diag-label">معامل النجاح المتوقع</span>
+                                        <h2 class="diag-val text-cyan font-tech">98.4%</h2>
+                                        <p class="diag-note">بناءً على التقييمات الحالية وحضور المحاضرات</p>
+                                    </div>
+                                    <div class="diag-score-box">
+                                        <span class="diag-label">مؤشر الإنتاجية العام</span>
+                                        <h2 class="diag-val text-purple font-tech">A+</h2>
+                                        <p class="diag-note">أداء دراسي متميز وتفاعل مستمر في الواجبات</p>
+                                    </div>
+                                    <div class="diag-text-box">
+                                        <h4>توصية الذكاء الاصطناعي الأكاديمي:</h4>
+                                        <p class="diag-text">
+                                            يظهر تحليل مسار درجاتك أداءً قويًا ومستقرًا في مادة "التعلم العميق". ومع ذلك، هناك انخفاض طفيف بنسبة 3% في معدل درجات الاختبارات التجريبية لمساق "أمن الشبكات". نقترح تركيز جلسة المراجعة القادمة لمدة ساعتين على محاور تشفير المفتاح العام (RSA) لتعزيز الأداء.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     SECTION 4: AI STUDY ASSISTANT
+                     ========================================== -->
+                <section id="section-ai-assistant" class="viewport-section">
+                    <div class="section-header-info">
+                        <h2>مساعد الدراسة الفائق والأكاديمي التفاعلي</h2>
+                        <p>استعن بالذكاء الاصطناعي للتحضير للامتحانات، تلخيص المقررات، وتنظيم جداول المذاكرة الذكية.</p>
+                    </div>
+
+                    <div class="ai-assistant-wrapper">
+                        
+                        <!-- AI System Terminal / Interface logs -->
+                        <div class="ai-sidebar-console">
+                            <div class="console-header">
+                                <span class="console-status-dot"></span>
+                                <h4>حوسبة المعالج المساعد</h4>
+                            </div>
+                            <div class="console-log-lines" id="ai-console-logs">
+                                <div class="c-line">> تم تهيئة محاكاة المساعد...</div>
+                                <div class="c-line">> قراءة بيانات الطالب وتحديث المؤشرات...</div>
+                                <div class="c-line">> تم تحميل حزم معالجة الأسئلة الأكاديمية...</div>
+                                <div class="c-line">> بانتظار استفسار المستخدم...</div>
+                            </div>
+                            <div class="ai-visualizer-orb">
+                                <div class="wave wave1"></div>
+                                <div class="wave wave2"></div>
+                                <div class="wave wave3"></div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Interface Area -->
+                        <div class="ai-chat-interface">
+                            <div class="chat-header">
+                                <div class="chat-bot-identity">
+                                    <div class="bot-avatar">AI</div>
+                                    <div class="bot-status">
+                                        <h4>المستشار الأكاديمي الافتراضي</h4>
+                                        <span>نشط ومستعد للإجابة</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-secondary" id="clear-chat-btn">تصفية المحادثة</button>
+                            </div>
+
+                            <!-- Chat Messages Container -->
+                            <div class="chat-messages-container" id="chat-messages">
+                                <div class="msg bot-msg">
+                                    <div class="msg-avatar">
+                                        <svg viewBox="0 0 24 24" class="avatar-icon">
+                                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5h-2v-2h2zm0-3.5h-2V7h2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="msg-bubble">
+                                        أهلاً بك يا ريان. أنا المساعد الأكاديمي الذكي الخاص بك لجامعة المستقبل. يمكنني مساعدتك في صياغة ملخصات، التحضير لاختبار "معالجة اللغات الطبيعية"، أو مراجعة خطة دراستك الأسبوعية. ما الذي تريد إنجازه اليوم؟
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Preset Prompt Chips -->
+                            <div class="preset-prompts-row">
+                                <button class="prompt-chip" data-prompt="كيف أستعد لامتحان معالجة اللغات الطبيعية القادم؟">🎓 كيف أستعد لامتحان اللغات الطبيعية؟</button>
+                                <button class="prompt-chip" data-prompt="حلل نقاط قوتي وضعفي في مساق أمن الشبكات والأنظمة.">🔒 نقاط القوة والضعف في أمن الشبكات</button>
+                                <button class="prompt-chip" data-prompt="اقترح جدولاً زمنياً ذكياً للاستعداد للامتحانات النهائية لهذا الفصل.">📅 جدول الاستعداد للاختبارات النهائية</button>
+                                <button class="prompt-chip" data-prompt="أعطني فكرة سريعة لتحسين علامتي في مشروع التعلم العميق.">🧠 تحسين مشروع التعلم العميق</button>
+                            </div>
+
+                            <!-- Input Bar -->
+                            <form class="chat-input-bar" id="ai-chat-form">
+                                <input type="text" id="ai-chat-input" placeholder="اكتب سؤالك الأكاديمي هنا للذكاء الاصطناعي..." required autocomplete="off">
+                                <button type="submit" class="btn btn-primary chat-send-btn">
+                                    <svg viewBox="0 0 24 24" class="send-icon">
+                                        <line x1="22" y1="2" x2="11" y2="13"/>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                    </svg>
+                                    <span>إرسال</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     SECTION 5: SCHEDULE & TASKS
+                     ========================================== -->
+                <section id="section-schedule" class="viewport-section">
+                    <div class="section-header-info">
+                        <h2>الجدول الدراسي والمهام الأكاديمية المعلقة</h2>
+                        <p>تابع جدول محاضراتك الأسبوعي، ومواعيد تسليم الواجبات، وقم بإضافة وتنظيم مهامك الدراسية أولاً بأول.</p>
+                    </div>
+
+                    <div class="schedule-tasks-layout">
+                        
+                        <!-- Weekly Calendar View -->
+                        <div class="interactive-glass-card calendar-card">
+                            <div class="card-header">
+                                <h3>الجدول الزمني الأسبوعي للمحاضرات والامتحانات</h3>
+                                <div class="calendar-nav">
+                                    <span class="current-week-label">الأسبوع الدراسي 14</span>
+                                </div>
+                            </div>
+                            <div class="card-body no-padding">
+                                <div class="calendar-grid-wrapper">
+                                    <!-- Hours side column -->
+                                    <div class="calendar-hours-col">
+                                        <div class="hour-cell-header">الوقت</div>
+                                        <div class="hour-cell">08:00 ص</div>
+                                        <div class="hour-cell">10:00 ص</div>
+                                        <div class="hour-cell">12:00 م</div>
+                                        <div class="hour-cell">02:00 م</div>
+                                        <div class="hour-cell">04:00 م</div>
+                                    </div>
+                                    
+                                    <!-- Days Columns -->
+                                    <div class="calendar-days-container" id="calendar-days-grid">
+                                        <!-- Column for Sunday -->
+                                        <div class="day-column">
+                                            <div class="day-header">الأحد</div>
+                                            <div class="calendar-event-slot lecture-slot cyan-theme" style="grid-row: 1 / span 1;">
+                                                <span class="slot-time">08:00 ص - 10:00 ص</span>
+                                                <h4>التعلم العميق</h4>
+                                                <p>د. سارة المنصوري</p>
+                                            </div>
+                                            <div class="calendar-event-slot lecture-slot purple-theme" style="grid-row: 3 / span 1;">
+                                                <span class="slot-time">12:00 م - 02:00 م</span>
+                                                <h4>أمن الشبكات</h4>
+                                                <p>د. خالد فيصل</p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Column for Monday -->
+                                        <div class="day-column">
+                                            <div class="day-header">الاثنين</div>
+                                            <div class="calendar-event-slot exam-slot danger-theme" style="grid-row: 2 / span 1;">
+                                                <span class="slot-time">10:00 ص - 12:00 م</span>
+                                                <h4>امتحان نصفي: NLP</h4>
+                                                <p>مبنى ج - قاعة 4</p>
+                                            </div>
+                                            <div class="calendar-event-slot lecture-slot amber-theme" style="grid-row: 4 / span 1;">
+                                                <span class="slot-time">02:00 م - 04:00 م</span>
+                                                <h4>هندسة البرمجيات</h4>
+                                                <p>د. منى العمري</p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Column for Tuesday -->
+                                        <div class="day-column">
+                                            <div class="day-header">الثلاثاء</div>
+                                            <div class="calendar-event-slot lecture-slot cyan-theme" style="grid-row: 1 / span 1;">
+                                                <span class="slot-time">08:00 ص - 10:00 ص</span>
+                                                <h4>مختبر التعلم العميق</h4>
+                                                <p>مبنى الحاسب - معمل 2</p>
+                                            </div>
+                                            <div class="calendar-event-slot lecture-slot purple-theme" style="grid-row: 3 / span 1;">
+                                                <span class="slot-time">12:00 م - 02:00 م</span>
+                                                <h4>أمن الشبكات</h4>
+                                                <p>د. خالد فيصل</p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Column for Wednesday -->
+                                        <div class="day-column">
+                                            <div class="day-header">الأربعاء</div>
+                                            <div class="calendar-event-slot lecture-slot amber-theme" style="grid-row: 2 / span 1;">
+                                                <span class="slot-time">10:00 ص - 12:00 م</span>
+                                                <h4>هندسة البرمجيات</h4>
+                                                <p>د. منى العمري</p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Column for Thursday -->
+                                        <div class="day-column">
+                                            <div class="day-header">الخميس</div>
+                                            <div class="calendar-event-slot event-slot special-theme" style="grid-row: 3 / span 1;">
+                                                <span class="slot-time">12:00 م - 02:00 م</span>
+                                                <h4>ندوة الذكاء الاصطناعي</h4>
+                                                <p>المسرح الرئيسي الكبير</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Tasks Board -->
+                        <div class="interactive-glass-card tasks-card">
+                            <div class="card-header">
+                                <h3>قائمة المهام والواجبات النشطة</h3>
+                                <button class="btn btn-sm btn-primary" id="open-add-task-btn">إضافة مهمة جديدة</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="task-todo-list" id="todo-tasks-list">
+                                    <!-- Rendered dynamically by JS and interactive -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     SECTION 6: DIGITAL CAMPUS & SERVICES
+                     ========================================== -->
+                <section id="section-campus" class="viewport-section">
+                    <div class="section-header-info">
+                        <h2>حرم الجامعة الرقمي ومكتبة الذكاء</h2>
+                        <p>استكشف لوحة الشرف للطلبة المتميزين، تصفح المراجع العلمية في المكتبة الرقمية، واستفد من خدمات الدعم الأكاديمي.</p>
+                    </div>
+
+                    <!-- Top Students and Library Split -->
+                    <div class="campus-layout-grid">
+                        
+                        <!-- Honor Roll (Top Students List) -->
+                        <div class="interactive-glass-card honor-roll-card">
+                            <div class="card-header">
+                                <h3>لوحة شرف الكلية - أعلى المعدلات التراكمية</h3>
+                                <span class="badge badge-accent">محدث فوري</span>
+                            </div>
+                            <div class="card-body no-padding">
+                                <div class="honor-roll-list" id="honor-roll-students">
+                                    <!-- Populated dynamically by JS for cinematic hover effects -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Library / Research Papers -->
+                        <div class="interactive-glass-card library-card">
+                            <div class="card-header">
+                                <h3>المكتبة الرقمية الفائقة والبحوث الموصى بها</h3>
+                                <div class="search-library-box">
+                                    <input type="text" id="library-search-input" placeholder="البحث في الكتب والمراجع...">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="books-grid" id="library-books-grid">
+                                    <!-- Populated dynamically by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom interactive services -->
+                        <div class="interactive-glass-card full-width-card campus-services-card">
+                            <div class="card-header">
+                                <h3>الخدمات الجامعية الآلية السريعة</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="services-buttons-grid">
+                                    <div class="service-item-box" onclick="simulateServiceAction('سجل الدرجات المعتمد')">
+                                        <div class="service-icon text-cyan">📄</div>
+                                        <h4>طلب كشف درجات معتمد</h4>
+                                        <p>استلام كشف درجات رقمي موقع فوراً</p>
+                                    </div>
+                                    <div class="service-item-box" onclick="simulateServiceAction('الإرشاد المهني بالذكاء الاصطناعي')">
+                                        <div class="service-icon text-purple">💼</div>
+                                        <h4>مرشد المهن الافتراضي</h4>
+                                        <p>تحليل مسارك ومطابقته مع فرص العمل</p>
+                                    </div>
+                                    <div class="service-item-box" onclick="simulateServiceAction('خطاب القيد الدراسي')">
+                                        <div class="service-icon text-amber">🏛️</div>
+                                        <h4>شهادة إثبات قيد دراسي</h4>
+                                        <p>توليد فوري لشهادة القيد للجهات الخارجية</p>
+                                    </div>
+                                    <div class="service-item-box" onclick="simulateServiceAction('تقديم التماس إعادة تصحيح')">
+                                        <div class="service-icon text-green">📝</div>
+                                        <h4>التماسات ومراجعة الدرجات</h4>
+                                        <p>رفع مراجعة لأي اختبار أو واجب دراسي</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================
+         Modals & Alert Popups
+         ========================================== -->
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="add-task-modal">
+        <div class="modal-content glass-modal">
+            <div class="modal-header">
+                <h3>إضافة مهمة أكاديمية جديدة</h3>
+                <button class="close-modal-btn" id="close-task-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-task-form">
+                    <div class="form-group">
+                        <label for="task-title-input">اسم المهمة / الواجب:</label>
+                        <input type="text" id="task-title-input" required placeholder="مثال: تسليم تقرير معمل أمن الشبكات">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-course-select">المساق الدراسي:</label>
+                        <select id="task-course-select" required>
+                            <option value="التعلم العميق">التعلم العميق</option>
+                            <option value="معالجة اللغات الطبيعية">معالجة اللغات الطبيعية</option>
+                            <option value="أمن الشبكات">أمن الشبكات والأنظمة</option>
+                            <option value="هندسة البرمجيات">هندسة البرمجيات المتقدمة</option>
+                            <option value="عامة">أخرى / عامة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority-select">مستوى الأهمية:</label>
+                        <select id="task-priority-select" required>
+                            <option value="عالية">عالية جداً (أحمر)</option>
+                            <option value="متوسطة" selected>متوسطة (أصفر)</option>
+                            <option value="منخفضة">منخفضة (أزرق)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-date-input">تاريخ الاستحقاق:</label>
+                        <input type="date" id="task-date-input" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-task-btn">إلغاء</button>
+                        <button type="submit" class="btn btn-primary btn-glow">حفظ المهمة في المصفوفة</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive AI Scan Overlay / Toast -->
+    <div class="toast-notification-panel" id="toast-panel">
+        <!-- Toast notifications will appear here dynamically -->
+    </div>
+
+    <!-- Link to Javascript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
